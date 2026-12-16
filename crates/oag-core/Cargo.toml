@@ -1,6 +1,8 @@
 [package]
 name = "oag-core"
 description = "OpenAPI 3.2 parser, IR, and transforms for oag"
+keywords = ["openapi", "parser", "codegen", "swagger", "ir"]
+categories = ["parser-implementations", "web-programming"]
 version = "0.21.2"
 edition.workspace = true
 license.workspace = true
