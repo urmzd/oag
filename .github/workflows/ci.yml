@@ -84,7 +84,7 @@ jobs:
       - run: ./scripts/test-install.sh
 
   demo:
-    name: Demo (teasr)
+    name: Demo (anyshot)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -96,7 +96,7 @@ jobs:
         run: |
           oag packs install --id node-client
           oag packs install --id react-swr-client
-      - uses: urmzd/teasr@v0
+      - uses: urmzd/anyshot@v0
       - uses: actions/upload-artifact@v7
         with:
           name: demo-gif

@@ -59,7 +59,7 @@ examples: install
 
 record: install
     rm -rf /tmp/oag-demo && mkdir -p /tmp/oag-demo
-    PATH="$(pwd)/target/release:$PATH" SPEC="$(pwd)/crates/oag-core/tests/fixtures/petstore-3.2.yaml" teasr showme
+    PATH="$(pwd)/target/release:$PATH" SPEC="$(pwd)/crates/oag-core/tests/fixtures/petstore-3.2.yaml" anyshot showme
 
 check: check-fmt lint test
 
