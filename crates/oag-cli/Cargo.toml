@@ -1,6 +1,8 @@
 [package]
 name = "oag"
-description = "CLI for the oag OpenAPI code generator"
+description = "OpenAPI 3 code generator for TypeScript, React/SWR and FastAPI, with customizable Jinja2 template packs"
+keywords = ["openapi", "codegen", "typescript", "fastapi", "swagger"]
+categories = ["command-line-utilities", "development-tools", "web-programming"]
 version = "0.21.2"
 edition.workspace = true
 license.workspace = true
