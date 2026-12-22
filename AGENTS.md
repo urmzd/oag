@@ -21,7 +21,7 @@ oag-cli  -->  oag-core (engine)
 | `oag-cli` | CLI (`clap`), pack resolution, orchestration |
 | `packs/` | Jinja2 templates + TOML manifests (embedded at compile time) |
 
-Packs install locally to `.oag/packs/` in the project directory. Packs support inheritance (`extends` in `oag.pack.toml`).
+Built-in packs are embedded in the binary. Locally installed packs in `.oag/packs/` take precedence. Packs support inheritance (`extends` in `oag.pack.toml`).
 
 Core engine API:
 
@@ -69,7 +69,7 @@ oag update                       self-update
 ## Code Style
 
 - Rust 2024 edition, Apache-2.0
-- `cargo fmt` + `cargo clippy -- -D warnings` enforced via `.githooks/`
+- `cargo fmt` + `cargo clippy -- -D warnings` checked in CI
 - Snapshot testing with `insta` (YAML mode)
 - Templates use `minijinja`, case conversion via `heck`
 

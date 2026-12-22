@@ -16,7 +16,7 @@ cd oag
 just init
 ```
 
-This installs git hooks and adds the `clippy` and `rustfmt` components.
+This sets the Git hooks path to `.githooks` and adds the `clippy` and `rustfmt` components.
 
 ## Development workflow
 
@@ -25,9 +25,9 @@ This installs git hooks and adds the `clippy` and `rustfmt` components.
 | `just check` | Run format check, clippy, and tests (the default target) |
 | `just fmt` | Format all code |
 | `just lint` | Run clippy with `-D warnings` |
-| `just test` | Run all workspace tests (excluding integration tests) |
+| `just test` | Run the workspace tests, including integration tests |
 | `just build` | Build all crates |
-| `just run <args>` | Run the CLI (e.g. `just run generate -i spec.yaml`) |
+| `just run <args>` | Run the CLI (e.g. `just run generate spec.yaml`) |
 | `just examples` | Rebuild the example output in `examples/` |
 | `just record` | Record the demo GIF with [anyshot](https://github.com/urmzd/anyshot) |
 
@@ -44,27 +44,27 @@ packs/
 examples/
   petstore/              Node client + React client examples (Petstore 3.2)
   sse-chat/              Node client + React + SSE streaming examples
-tests/
-  integration/           Integration tests with mock Axum servers (marked #[ignore])
+crates/oag-core/tests/   Parser, IR, normalization and rendering tests
+crates/oag-cli/tests/    CLI integration tests
 ```
 
 ## Commit conventions
 
-This project uses [Conventional Commits](https://www.conventionalcommits.org/) as defined in `.urmzd.sr.yml`:
+This project uses [Conventional Commits](https://www.conventionalcommits.org/) as defined in [sr.yaml](sr.yaml):
 
 | Prefix | Bump | Section |
 |--------|------|---------|
 | `feat` | minor | Features |
 | `fix` | patch | Bug Fixes |
 | `perf` | patch | Performance |
-| `docs` | — | Documentation |
-| `refactor` | — | Refactoring |
-| `revert` | — | Reverts |
-| `chore` | — | *(hidden)* |
-| `ci` | — | *(hidden)* |
-| `test` | — | *(hidden)* |
-| `build` | — | *(hidden)* |
-| `style` | — | *(hidden)* |
+| `docs` | — | Misc |
+| `refactor` | patch | Refactoring |
+| `revert` | — | Misc |
+| `chore` | — | Misc |
+| `ci` | — | Misc |
+| `test` | — | Misc |
+| `build` | — | Misc |
+| `style` | — | Misc |
 
 Format: `type(scope): description`
 
@@ -89,7 +89,7 @@ Generators are now **template packs** — no Rust code changes needed.
 4. Use `extends` in `oag.pack.toml` if your pack should inherit from an existing pack
 5. Add your pack ID to `oag.yaml` under `generators:` and test with `oag generate`
 6. Add an example under `examples/`
-7. Add integration tests in `tests/integration/`
+7. Add integration tests in `crates/oag-core/tests/` or `crates/oag-cli/tests/`
 
 To install a custom pack without modifying the source:
 
@@ -99,7 +99,7 @@ oag packs install /path/to/your/pack
 
 ## Publishing
 
-Publishing to crates.io is handled by CI via semantic-release on pushes to `main`. To do a local dry-run:
+Publishing to crates.io is handled by CI via [sr](https://github.com/urmzd/sr) on pushes to `main`. To do a local dry-run:
 
 ```sh
 just publish
@@ -107,4 +107,4 @@ just publish
 
 Crates are published in dependency order:
 1. `oag-core` (foundation — includes template pack engine)
-2. `oag-cli` (depends on core, embeds built-in packs)
+2. `oag` (depends on core, embeds built-in packs)
