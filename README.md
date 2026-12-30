@@ -188,7 +188,7 @@ generators:
 ```
 <!-- /fsrc -->
 
-By default, oag writes drop-in source files (`types.ts`, `client.ts`, `guards.ts`, `sse.ts`, `index.ts`) directly into the output directory, with no `package.json`, build tooling or extra nesting. Import them from your existing project.
+By default, oag writes drop-in source files (`types.ts`, `client.ts`, `guards.ts`, `sse.ts`, `codecs.ts`, `index.ts`) directly into the output directory, with no `package.json`, build tooling or extra nesting. Import them from your existing project.
 
 ### Standalone package mode
 

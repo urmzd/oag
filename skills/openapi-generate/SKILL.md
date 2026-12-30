@@ -16,9 +16,9 @@ Generate code from an OpenAPI 3.x spec using `oag`.
    - `node-client` — TypeScript/Node API client
    - `react-swr-client` — React/SWR hooks
    - `fastapi-server` — Python FastAPI server stubs
-3. Run `oag generate` (or `oag generate -i $ARGUMENTS` if a spec path is provided).
-4. If generation fails, run `oag validate -i <spec>` to check the spec for issues.
-5. Use `oag inspect -i <spec>` to dump the parsed IR for debugging.
+3. Run `oag generate` (or `oag generate $ARGUMENTS` if a spec path is provided).
+4. If generation fails, run `oag validate <spec>` to check the spec for issues.
+5. Use `oag inspect <spec>` to dump the parsed IR for debugging.
 
 ## Layout Modes
 

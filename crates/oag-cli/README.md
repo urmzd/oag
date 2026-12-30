@@ -27,14 +27,16 @@ Generate code from an OpenAPI spec using the configuration in `oag.yaml`.
 oag generate
 
 # Override the input spec path
-oag generate -i other-spec.yaml
+oag generate other-spec.yaml
 ```
 
 **Flags:**
 
 | Flag | Description |
 |------|-------------|
-| `-i, --input <PATH>` | Path to the OpenAPI spec file (YAML or JSON). Overrides the `input` field in the config file. |
+| `[INPUT]` | Path to the OpenAPI spec file (YAML or JSON). Overrides the `input` field in the config file. |
+| `--force-scaffold` | Overwrite scaffold files (`package.json`, `tsconfig.json`) even if they already exist. |
+| `--allow-stale-packs` | Use a copy of a built-in pack in `.oag/packs/` even when another oag version installed it. |
 
 **Behavior:**
 
@@ -49,14 +51,14 @@ oag generate -i other-spec.yaml
 Validate an OpenAPI spec and report its contents without generating any code.
 
 ```sh
-oag validate -i openapi.yaml
+oag validate openapi.yaml
 ```
 
 **Flags:**
 
 | Flag | Description |
 |------|-------------|
-| `-i, --input <PATH>` | **(required)** Path to the OpenAPI spec file to validate |
+| `<INPUT>` | **(required)** Path to the OpenAPI spec file to validate |
 
 **Output:** Reports the spec version, title, number of paths, schemas, operations, and IR schemas. Exits with a non-zero code if the spec is invalid.
 
@@ -65,21 +67,16 @@ oag validate -i openapi.yaml
 Dump the parsed intermediate representation (IR) so you can see exactly what oag understands from your spec. Useful for debugging or understanding how your spec maps to generated code.
 
 ```sh
-# YAML output (default)
-oag inspect -i openapi.yaml
-
-# JSON output
-oag inspect -i openapi.yaml --format json
+oag inspect openapi.yaml
 ```
 
 **Flags:**
 
 | Flag | Description |
 |------|-------------|
-| `-i, --input <PATH>` | **(required)** Path to the OpenAPI spec file |
-| `--format <FORMAT>` | Output format: `yaml` (default) or `json` |
+| `<INPUT>` | **(required)** Path to the OpenAPI spec file |
 
-**Output:** A structured summary containing:
+**Output:** A JSON summary containing:
 - `info` — spec title and version
 - `schemas` — all resolved schemas with their name and kind (object, enum, alias, union)
 - `operations` — all operations with name, method, path, return kind (standard, sse, void), and tags
