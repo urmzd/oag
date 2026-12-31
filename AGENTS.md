@@ -61,8 +61,8 @@ oag update                       self-update
 | Test | `just test` or `cargo test --workspace` |
 | Lint | `just lint` or `cargo clippy --workspace -- -D warnings` |
 | Format | `just fmt` or `cargo fmt --all` |
-| Install | `just install` or `cargo build --release -p oag-cli` |
-| Run | `just run <ARGS>` or `cargo run -p oag-cli -- <ARGS>` |
+| Install | `just install` or `cargo build --release -p oag` |
+| Run | `just run <ARGS>` or `cargo run -p oag -- <ARGS>` |
 | Examples | `just examples` |
 | Full CI | `just ci` |
 
