@@ -1,76 +1,75 @@
+# README demo. Record it again with `just record` after the output changes.
 [output]
 dir = "./showcase"
-formats = [{ output_type = "gif" }]
+formats = [{ output_type = "gif" }, { output_type = "png" }]
+
+[font]
+family = "MonaspiceNe Nerd Font"
+size = 16
 
 [[scenes]]
 type = "terminal"
 name = "demo"
 theme = "dracula"
-cols = 100
-rows = 27
-cwd = "examples/petstore"
-formats = [{ output_type = "gif" }, { output_type = "png" }]
-frame_duration = 120
+cols = 84
+rows = 33
+frame_duration = 60
 
-[scenes.intro]
-text = """
-╭──────────────────────────────────────────────╮
-│                                              │
-│        ✦  OpenAPI Generator (oag)  ✦         │
-│                                              │
-│         github.com/urmzd · urmzd.com         │
-│                                              │
-╰──────────────────────────────────────────────╯
-"""
-duration = 1500
-center = true
-
-# Neutral prompt, no username or path
+# Setup: a neutral prompt in a copy of the sample project
 [[scenes.interactions]]
 type = "type"
-text = 'export PS1="$ " && clear'
-speed = 20
+text = '''export PS1='$ ' PATH="$PWD/target/release:$PATH"; cp -R showcase/demo "$(mktemp -d)/app" && cd "$_"; clear'''
+speed = 0
 hidden = true
 
 [[scenes.interactions]]
 type = "key"
 key = "enter"
 hidden = true
-
-[[scenes.interactions]]
-type = "wait"
-duration = 500
-hidden = true
-
-[[scenes.interactions]]
-type = "type"
-text = 'oag generate 2>&1 | grep -E "generated [0-9]+ files"'
-speed = 20
-
-[[scenes.interactions]]
-type = "key"
-key = "enter"
-
-[[scenes.interactions]]
-type = "wait"
-duration = 2500
-
-[[scenes.interactions]]
-type = "snapshot"
-
-[[scenes.interactions]]
-type = "type"
-text = "head -n 22 generated/node/src/types.ts"
-speed = 20
-
-[[scenes.interactions]]
-type = "key"
-key = "enter"
 
 [[scenes.interactions]]
 type = "wait"
 duration = 1500
+hidden = true
+
+# The spec
+[[scenes.interactions]]
+type = "type"
+text = "tail -n 8 openapi.yaml"
+speed = 50
 
 [[scenes.interactions]]
-type = "snapshot"
-name = "demo"
+type = "key"
+key = "enter"
+
+[[scenes.interactions]]
+type = "wait"
+duration = 2000
+
+# One command
+[[scenes.interactions]]
+type = "type"
+text = "oag generate"
+speed = 50
+
+[[scenes.interactions]]
+type = "key"
+key = "enter"
+
+[[scenes.interactions]]
+type = "wait"
+duration = 1800
+
+# Types that match it
+[[scenes.interactions]]
+type = "type"
+text = "head -n 7 client/types.ts"
+speed = 50
+
+[[scenes.interactions]]
+type = "key"
+key = "enter"
+
+[[scenes.interactions]]
+type = "wait"
+duration = 5000

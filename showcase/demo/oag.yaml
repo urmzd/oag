@@ -1,0 +1,6 @@
+input: openapi.yaml
+generators:
+  node-client:
+    output: client
+    layout: modular
+    base_url: https://notes.example.com

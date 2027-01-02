@@ -1,0 +1,26 @@
+openapi: 3.1.0
+info: { title: Notes, version: 1.0.0 }
+paths:
+  /notes:
+    get:
+      operationId: findNotes
+      parameters:
+        - { name: tag, in: query, schema: { type: string } }
+      responses:
+        "200":
+          description: Notes with this tag
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Note" }
+components:
+  schemas:
+    Note:
+      type: object
+      required: [id, text, status]
+      properties:
+        id: { type: string }
+        text: { type: string }
+        status: { enum: [draft, done] }
+        tags: { type: array, items: { type: string } }
