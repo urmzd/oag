@@ -22,8 +22,9 @@
 </p>
 
 <p align="center">
-  <img src="showcase/demo.gif" alt="Demo" width="80%">
+  <img src="showcase/demo.gif" alt="An OpenAPI schema for a note, then oag generate, then the TypeScript interface that matches it" width="80%">
 </p>
+<p align="center"><em>A schema goes in, a typed client comes out. Recorded with oag 0.21.3 on the sample in <a href="showcase/demo/">showcase/demo</a>.</em></p>
 
 ## Features
 

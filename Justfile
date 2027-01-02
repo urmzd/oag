@@ -58,8 +58,7 @@ examples: install
     gen event-stream node-client react-swr-client
 
 record: install
-    rm -rf /tmp/oag-demo && mkdir -p /tmp/oag-demo
-    PATH="$(pwd)/target/release:$PATH" SPEC="$(pwd)/crates/oag-core/tests/fixtures/petstore-3.2.yaml" anyshot showme
+    anyshot run
 
 check: check-fmt lint test
 
