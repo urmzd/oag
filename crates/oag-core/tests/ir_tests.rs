@@ -797,6 +797,16 @@ fn literal_default_keeps_literals_present_and_preserves_default() {
         Some(IrType::StringLiteral("list".to_string()))
     );
 
+    // --- Single-value enum, no default, NOT in `required`: may be absent ---
+    let managed = field("managed");
+    assert_eq!(
+        managed.field_type,
+        IrType::Union(vec![IrType::StringLiteral("file".to_string())]),
+        "an enum that may be absent is not a bare literal"
+    );
+    assert!(!managed.required);
+    assert_eq!(managed.default_repr, None);
+
     // --- Required field, no default ---
     let content = field("content");
     assert!(content.required, "content is the only required field");

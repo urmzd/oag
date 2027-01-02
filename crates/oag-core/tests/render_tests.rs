@@ -93,6 +93,17 @@ fn node_client_renders_literal_default_as_required_literal() {
         "literal `type` must not be optional, got:\n{types}"
     );
 
+    // A single-value enum with no default that is not required may be absent,
+    // in a named schema and in an inline object.
+    assert!(
+        types.contains("managed?: \"file\";") && types.contains("importedBy?: \"sync\";"),
+        "expected optional `managed` and `importedBy`, got:\n{types}"
+    );
+    assert!(
+        types.contains("kind: \"api\";"),
+        "expected required `kind: \"api\";` in the inline object, got:\n{types}"
+    );
+
     // Const literal that is also in `required` stays required.
     assert!(
         types.contains("type: \"text\";"),
@@ -135,6 +146,24 @@ fn fastapi_server_renders_literal_default_as_defaulted_literal() {
         models.contains("version: Literal[1] = 1"),
         "expected `version: Literal[1] = 1`, got:\n{models}"
     );
+    // A single-value enum with no default that is not required is unset when
+    // absent, in a named schema and in an inline object.
+    assert!(
+        models.contains("managed: Literal[\"file\"] | None = None"),
+        "expected `managed: Literal[\"file\"] | None = None`, got:\n{models}"
+    );
+    assert!(
+        models.contains(
+            "imported_by: Literal[\"sync\"] | None = Field(default=None, alias=\"importedBy\")"
+        ),
+        "expected an optional `imported_by`, got:\n{models}"
+    );
+    // A required literal of an inline object carries its value too.
+    assert!(
+        models.contains("kind: Literal[\"api\"] = \"api\""),
+        "expected `kind: Literal[\"api\"] = \"api\"`, got:\n{models}"
+    );
+
     // Const literal in `required` is still a defaulted literal.
     assert!(
         models.contains("type: Literal[\"text\"] = \"text\""),

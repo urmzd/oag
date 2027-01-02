@@ -183,7 +183,7 @@ fn resolve_object_type(schema: &Schema) -> IrType {
             .iter()
             .map(|(name, prop)| {
                 let required = schema.required.contains(name);
-                (name.clone(), schema_or_ref_to_ir_type(prop), required)
+                (name.clone(), property_type(prop, required), required)
             })
             .collect();
         IrType::Object(fields)
@@ -347,22 +347,27 @@ fn build_fields(properties: &IndexMap<String, SchemaOrRef>, required: &[String])
     properties
         .iter()
         .map(|(name, prop)| {
+            let is_required = required.contains(name);
             let (description, read_only, write_only, default_repr) = match prop {
                 SchemaOrRef::Schema(s) => (
                     s.description.clone(),
                     s.read_only.unwrap_or(false),
                     s.write_only.unwrap_or(false),
-                    schema_default_literal(s),
+                    if may_be_absent_enum(s, is_required) {
+                        None
+                    } else {
+                        schema_default_literal(s)
+                    },
                 ),
                 _ => (None, false, false, None),
             };
             IrField {
                 name: normalize_name(name),
                 original_name: name.clone(),
-                field_type: schema_or_ref_to_ir_type(prop),
+                field_type: property_type(prop, is_required),
                 // Required-ness derives solely from the schema's `required` list;
                 // a `default`/`const`/single-value enum never flips it.
-                required: required.contains(name),
+                required: is_required,
                 description,
                 read_only,
                 write_only,
@@ -370,6 +375,31 @@ fn build_fields(properties: &IndexMap<String, SchemaOrRef>, required: &[String])
             }
         })
         .collect()
+}
+
+/// Whether a property is a single-value `enum` that may be left out: it is not
+/// required, and has no `const` or `default` that says its value when absent.
+/// Absent then means something, as in `managed: {enum: [file]}`.
+fn may_be_absent_enum(schema: &Schema, required: bool) -> bool {
+    !required
+        && schema.enum_values.len() == 1
+        && schema.const_value.is_none()
+        && schema.default_value.is_none()
+}
+
+/// The type of an object property. Packs render a bare literal as a field that
+/// is always present, so a single-value enum that may be absent is an enum of
+/// one value instead: a union, as an enum of several values is.
+fn property_type(prop: &SchemaOrRef, required: bool) -> IrType {
+    let ir_type = schema_or_ref_to_ir_type(prop);
+    match (prop, &ir_type) {
+        (SchemaOrRef::Schema(s), IrType::StringLiteral(_) | IrType::IntegerLiteral(_))
+            if may_be_absent_enum(s, required) =>
+        {
+            IrType::Union(vec![ir_type])
+        }
+        _ => ir_type,
+    }
 }
 
 /// Content keywords of a property (`contentEncoding`, `contentMediaType`,

@@ -67,6 +67,21 @@ components:
           enum: [1]
           default: 1
           description: Integer literal with a default.
+        managed:
+          type: string
+          enum: [file]
+          description: Single-value enum with no default and not required — may be absent, so optional.
+        origin:
+          type: object
+          description: Inline object with a required literal and one that may be absent.
+          required: [kind]
+          properties:
+            kind:
+              type: string
+              enum: [api]
+            importedBy:
+              type: string
+              enum: [sync]
         role:
           type: string
           enum: [user, assistant]

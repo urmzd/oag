@@ -32,7 +32,7 @@
 - Template pack engine: generators are Jinja2 templates, no Rust code needed
 - Built-in packs: `node-client`, `react-swr-client`, `fastapi-server`
 - First-class SSE support (`AsyncGenerator` in TS, `StreamingResponse` in Python)
-- Literal-faithful output: a `const` or single-value `enum` (such as `type: "message"`) is always emitted with its value, required in TypeScript and `Literal["x"] = "x"` in Pydantic
+- Literal-faithful output: a `const` or single-value `enum` (such as `type: "message"`) is always emitted with its value, required in TypeScript and `Literal["x"] = "x"` in Pydantic. A single-value `enum` that is not required and has no `default` may be absent, so it is optional
 - Packs install locally to `.oag/packs/`: version, share and customize them
 
 ## Installation
