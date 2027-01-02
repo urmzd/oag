@@ -1,5 +1,28 @@
 # Changelog
 
+<!-- sr:release 0.21.3 -->
+## 0.21.3 (2027-01-02)
+
+### Bug Fixes
+
+- type an optional one-value enum as optional (#53) ([8e04c63](https://github.com/urmzd/oag/commit/8e04c635bd8e06aa0f0338eba543ee57eb1b802e))
+
+### Misc
+
+- pass the spec as an argument, not with -i (#52) ([0b19862](https://github.com/urmzd/oag/commit/0b198622b4f2e15040a4cc68c15330122b853f8e))
+- **deps**: bump actions/create-github-app-token from 3.4.0 to 3.5.0 (#51) ([53096db](https://github.com/urmzd/oag/commit/53096db396ede925a9c4a8ff4d5feeb22f4c7b87))
+- correct generator usage and release rules (#50) ([2f1c029](https://github.com/urmzd/oag/commit/2f1c0296c2e038838026084d3b836e776a2db59d))
+- **cargo**: add crates.io keywords and categories for search (#49) ([309b6a8](https://github.com/urmzd/oag/commit/309b6a8081c72804c2927e89d94d842326bbaad4))
+- use anyshot, the new tool names (#48) ([b282354](https://github.com/urmzd/oag/commit/b282354bac8eaf5527bc1396a30e9c41dbf1a9d4))
+- **release**: pin actions and keep caches out of the publishing job (#47) ([830f9c3](https://github.com/urmzd/oag/commit/830f9c3c2c50ef68c28d7f20a1dc8157a948fd1f))
+- **showcase**: recapture screenshots (#46) ([5671626](https://github.com/urmzd/oag/commit/5671626682e1650c8fbde2b1631150817f298084))
+- **deps**: bump actions/checkout from 6 to 7 (#41) ([e9734fc](https://github.com/urmzd/oag/commit/e9734fc1e8c50a75dc4827611e39120537697a99))
+- **deps**: bump actions/setup-node from 6 to 7 (#42) ([9f16723](https://github.com/urmzd/oag/commit/9f16723fd63e98807f368d2ed01c98de35323e24))
+- **examples**: regenerate with current tool versions (#45) ([73f6a76](https://github.com/urmzd/oag/commit/73f6a76463a853ed6872b3d60745bd79972fbcc8))
+
+[Full Changelog](https://github.com/urmzd/oag/compare/v0.21.2...v0.21.3)
+
+
 ## 0.21.2 (2026-10-29)
 
 ### Bug Fixes
