@@ -6,6 +6,10 @@ export interface Message {
   objectType: "list";
   /** Integer literal with a default. */
   version: 1;
+  /** Single-value enum with no default and not required — may be absent, so optional. */
+  managed?: "file";
+  /** Inline object with a required literal and one that may be absent. */
+  origin?: MessageOrigin;
   /** Multi-value enum with a default — stays optional (not a literal). */
   role?: "user" | "assistant";
   /** Required, no default. */
@@ -29,4 +33,9 @@ export interface TextBlock {
 export interface ImageBlock {
   type: "image";
   url: string;
+}
+
+export interface MessageOrigin {
+  kind: "api";
+  importedBy?: "sync";
 }

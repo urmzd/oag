@@ -13,6 +13,10 @@ class Message(BaseModel):
     object_type: Literal["list"] = Field(default="list", alias="objectType")
     # Integer literal with a default.
     version: Literal[1] = 1
+    # Single-value enum with no default and not required — may be absent, so optional.
+    managed: Literal["file"] | None = None
+    # Inline object with a required literal and one that may be absent.
+    origin: MessageOrigin | None = None
     # Multi-value enum with a default — stays optional (not a literal).
     role: Literal["user"] | Literal["assistant"] | None = None
     # Required, no default.
@@ -41,5 +45,12 @@ class TextBlock(BaseModel):
 class ImageBlock(BaseModel):
     type: Literal["image"] = "image"
     url: str
+
+    model_config = {"populate_by_name": True}
+
+
+class MessageOrigin(BaseModel):
+    kind: Literal["api"] = "api"
+    imported_by: Literal["sync"] | None = Field(default=None, alias="importedBy")
 
     model_config = {"populate_by_name": True}

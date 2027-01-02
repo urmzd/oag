@@ -282,11 +282,19 @@ fn object_to_ctx(obj: &IrObjectSchema, tm: &TypeMapConfig, field_casing: &str) -
             // required field carrying that literal. `default_value` is the raw
             // literal value (e.g. `"message"`, `1`) for use as a default
             // initializer; `is_literal` lets a template detect this case.
+            // A single-value `enum` that may be absent (not required, and no
+            // `default`) is not one: the resolver types it as a union.
             let is_literal = matches!(
                 f.field_type,
                 IrType::StringLiteral(_) | IrType::IntegerLiteral(_)
             );
-            let default_value = f.default_repr.as_ref().and_then(literal_value);
+            // A promoted inline object's field has no `default_repr`; a
+            // literal's value is its type.
+            let default_value = f
+                .default_repr
+                .as_ref()
+                .or(is_literal.then_some(&f.field_type))
+                .and_then(literal_value);
             let content = f.content().map(|(c, is_array)| {
                 context! {
                     codec => c.codec(),

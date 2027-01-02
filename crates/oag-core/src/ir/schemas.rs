@@ -42,7 +42,8 @@ pub struct IrField {
     /// The literal default value (from `const`, a single-value `enum`, or a
     /// scalar `default`), carried as a literal `IrType` so packs can render it
     /// via the existing type-map literal templates. `None` when the property has
-    /// no default. Required-ness is unaffected by this value.
+    /// no default, and for a single-value `enum` that may be absent (not
+    /// required, and no `default`). Required-ness is unaffected by this value.
     pub default_repr: Option<IrType>,
 }
 
